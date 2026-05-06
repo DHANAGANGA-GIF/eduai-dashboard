@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Srivilliputhur EduAI | Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div id="bootScreen">
+        <div class="boot-logo">🛕 TN EduAI</div>
+        <div class="spinner"></div>
+        <div class="loading-txt">Mounting Srivilliputhur Core / Decrypting Node PII...</div>
+    </div>
+
+    <!-- Biometric Overlay Trick -->
+    <div id="bioOverlay" class="bio-overlay" style="display:none;">
+        <div class="bio-scanner">
+            <div class="scan-bar"></div>
+            <h1>☝️</h1>
+            <h3 id="bioText">Authenticating Admin Signature...</h3>
+        </div>
+    </div>
+
+    <div id="particleCanvas"></div>
+    
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="logo-icon">🛕</span>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+                <h2>TN EduAI Core</h2>
+                <span class="geo-badge">📍 Srivilliputhur District</span>
+            </div>
+        </div>
+        <nav class="nav-menu">
+            <a href="#" id="tab-sandbox" class="active" onclick="switchTab('sandbox')"><span class="icon">🔍</span> Prediction Sandbox</a>
+            <a href="#" id="tab-batch" onclick="switchTab('batch')"><span class="icon">📂</span> Massive Cohort DB</a>
+            <a href="#" id="tab-pipeline" onclick="switchTab('pipeline')"><span class="icon">🖧</span> Region Data Pipeline</a>
+            <a href="#" id="tab-training" onclick="switchTab('training')"><span class="icon">🤖</span> AI Model Server</a>
+        </nav>
+        
+        <div class="sys-tricks">
+            <div class="mem-label">Server Memory (RAM)</div>
+            <div class="mem-bar"><div class="fill" id="ramFill" style="width: 45%;"></div></div>
+            <div class="mem-val" id="ramText">4.2 GB / 16.0 GB</div>
+        </div>
+
+        <div class="server-status" style="margin-top:auto;">
+            <div class="ping"></div> TN Sub-Server Live
+        </div>
+        <div class="profile-card">
+            <div class="avatar">👨‍🏫</div>
+            <div class="info">
+                <h4>Dr. S. Ramakrishnan</h4>
+                <p>Principal Admin</p>
+            </div>
+            <div class="badge">Auth</div>
+        </div>
+    </aside>
+
+    <!-- VIEW 4: AI Model Training Core -->
+    <main class="main-content" id="view-training" style="display: none;">
+        <header class="top-header">
+            <div class="header-text">
+                <h1>Neural Training Interface</h1>
+                <p>Initialize the Random Forest architecture over historical data from Virudhunagar district schools and colleges.</p>
+            </div>
+        </header>
+        <div class="terminal-wrapper glass-panel">
+            <div class="terminal-header">
+                <div class="mac-btns"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+                <div class="title">root@tn-edu-ai: ~/virudhunagar_district/models</div>
+            </div>
+            <div class="terminal-body" id="termOutput">
+                Welcome to Tamil Nadu Higher Education AI Core <br>
+                Node: Srivilliputhur Main Subnet | Auth: Admin Level 0<br><br>
+                Awaiting manual initialization... 
+            </div>
+            <div class="terminal-footer">
+                <button id="startTrainBtn" class="primary-btn" style="width: auto;">[>] /run_fit_protocol.sh</button>
+            </div>
+        </div>
+        <div class="glass-panel mt-4" style="text-align:center;">
+            <h3>Model Checksums</h3>
+            <div style="display:flex; justify-content:space-evenly; color:#10B981; font-family: Fira Code; font-size:0.8rem; margin-top:20px;">
+                <div>MD5: f4a8cb8b7d903e1c23f8b</div>
+                <div>Algorithm: Random_Forest_Classifer (Optimized)</div>
+                <div>Status: DEPLOYED TO SANDBOX</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- VIEW 3: Data Pipeline View -->
+    <main class="main-content" id="view-pipeline" style="display: none;">
+        <header class="top-header">
+            <div class="header-text">
+                <h1>Local Data Extraction Pipeline</h1>
+                <p>Real-time integrations pushing behavioral data from educational institutions into the state lake.</p>
+            </div>
+            <div class="live-status"><span class="dot"></span> Active Data Stream</div>
+        </header>
+        <div class="pipe-grid mt-4">
+            <div class="glass-panel pipe-card active-pipe">
+                <h3>🗄️ Anna University ERP Node</h3>
+                <div class="status-bar"><div class="fill" style="width:100%; background:#10B981;"></div></div>
+                <div class="stats"><b>Status:</b> Live Stream Active<br><b>Extraction:</b> Semester CGPAs, Arrears<br><b>Latency:</b> <span class="dyn-lat">15</span>ms</div>
+            </div>
+            <div class="glass-panel pipe-card active-pipe">
+                <h3>📘 Local Polytechnic Moodle</h3>
+                <div class="status-bar"><div class="fill" style="width:100%; background:#3B82F6"></div></div>
+                <div class="stats"><b>Status:</b> WebSocket Hooked<br><b>Extraction:</b> Lab Attendance, Exam Skips<br><b>Latency:</b> <span class="dyn-lat">42</span>ms</div>
+            </div>
+            <div class="glass-panel pipe-card active-pipe">
+                <h3>📋 TN Scholarship Board</h3>
+                <div class="status-bar"><div class="fill" style="width:100%; background:#8B5CF6"></div></div>
+                <div class="stats"><b>Status:</b> Batch Sync<br><b>Extraction:</b> Background Details, Guardian Info<br><b>Coverage:</b> 98% of District</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- VIEW 2: Database Batch View (MASSIVE 85 RECORDS) -->
+    <main class="main-content" id="view-batch" style="display: none;">
+        <header class="top-header">
+            <div class="header-text">
+                <h1>Live Cohort Database (Srivilliputhur Zone)</h1>
+                <p>Access 85+ active regional student records heavily enriched with PII Background & Academic intel.</p>
+            </div>
+        </header>
+        <section class="glass-panel fade-in" style="padding-right: 5px;">
+            <div class="db-controls">
+                <input type="text" id="dbSearch" placeholder="🔍 Search specific names, Reg Numbers, Hometowns or Parents..." class="db-search">
+                <div class="db-badge"><span id="recordCount">85</span> Endpoints Live</div>
+            </div>
+            <div class="table-container">
+                <table class="roster-table">
+                    <thead>
+                        <tr>
+                            <th>Student Core Identity</th>
+                            <th>Background & Intel</th>
+                            <th>Metrics</th>
+                            <th>Counselor Diagnostics</th>
+                            <th style="text-align: right;">System</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rosterBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- VIEW 1: Prediction Sandbox -->
+    <main class="main-content" id="view-sandbox">
+        <header class="top-header">
+            <div class="header-text">
+                <h1>Student Telemetry Engine</h1>
+                <p>Simulate dropout risk using tailored behavioral heuristics applied to the Srivilliputhur demographic.</p>
+            </div>
+            <button id="randomBtn" class="tertiary-btn">🎲 Auto-Generate Profile</button>
+        </header>
+
+        <div class="dashboard-grid" id="exportableDashboard">
+            
+            <!-- Panel 1: Name, INTEL, and Inputs -->
+            <section class="glass-panel input-section fade-in" style="animation-delay: 0.1s;">
+                <div class="student-id-card">
+                    <div class="av">👨‍🎓</div>
+                    <div class="id-details">
+                        <input type="text" id="studentName" class="secret-in name-in" value="Karthik Subramanian" spellcheck="false" placeholder="Student Name">
+                        <input type="text" id="studentMajor" class="secret-in major-in" value="B.E. Computer Science" spellcheck="false" placeholder="Major">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+                            <div class="sys-id" id="sysIdText">Reg No: 9104xx201</div>
+                            <div class="hometown-tag" id="hometownText">📍 Madurai</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW: DEEP INTEL PIPELINE -->
+                <div class="intel-bar mt-2 mb-3">
+                    <div class="intel-pill"><span class="icon">👤</span> Gdn: <span id="intelGuardian">S. Murugan</span></div>
+                    <div class="intel-pill"><span class="icon">🎂</span> DOB: <span id="intelDob">14-Aug-2003</span></div>
+                    <div class="intel-pill crit-pill"><span class="icon">⚠️</span> Crit Node: <span id="intelClass">Sem 3: Thermodynamics</span></div>
+                </div>
+
+                <hr style="border:0; border-top: 1px solid rgba(255,255,255,0.05); margin: 15px 0;">
+
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Attendance Rate</label>
+                        <input type="number" id="attendance" value="85" min="0" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label>Moodle Activity (1-100)</label>
+                        <input type="number" id="lmsScore" value="70" min="0" max="100">
+                    </div>
+                    <div class="input-group">
+                        <label>Past Semester CGPA</label>
+                        <input type="number" id="prevGpa" value="7.5" step="0.1" min="0" max="10.0">
+                    </div>
+                    <div class="input-group">
+                        <label>Current Internals CGPA</label>
+                        <input type="number" id="currGpa" value="6.8" step="0.1" min="0" max="10.0">
+                    </div>
+                    <div class="input-group">
+                        <label>Est. Gen. Income Stress</label>
+                        <input type="number" id="finStress" value="5" min="1" max="10">
+                    </div>
+                    <div class="input-group">
+                        <label>Part-time Jobs (Hrs)</label>
+                        <input type="number" id="workHrs" value="10" min="0" max="60">
+                    </div>
+                </div>
+                
+                <div class="input-group mt-3">
+                    <label>Internal Audit Note (Private)</label>
+                    <input type="text" id="privateNote" value="No immediate administrative issues on record." style="color:#F59E0B; font-size:0.85rem;" readonly>
+                </div>
+
+                <div class="btn-group mt-4">
+                    <button id="analyzeBtn" class="primary-btn"><span class="icon">🔒</span> Authorize & Execute Matrix</button>
+                    <button id="exportBtn" class="secondary-btn" style="display: none;">📄 Print Intel PDF</button>
+                </div>
+            </section>
+
+            <!-- Panel 2: The Action Ring -->
+            <section class="glass-panel result-section fade-in" id="resultPanel" style="animation-delay: 0.2s;">
+                <h3 id="pdfWatermark"><span class="icon">🎯</span> Predictive Insight <span style="font-size:0.6rem; color:#64748B; margin-left:auto;">Model v1.4.0</span></h3>
+                <div class="ring-wrapper">
+                    <div class="result-ring" id="resultRing">
+                        <span class="value" id="riskValue">--%</span>
+                    </div>
+                    <div class="ring-glow" id="ringGlow"></div>
+                </div>
+                <div class="status-container">
+                    <h2 id="riskStatus">Awaiting clearance</h2>
+                    <p class="subtitle">Predicted Subsystem Attrition</p>
+                </div>
+                <div class="recommendations">
+                    <h4>AI Pathway Interventions (TN Board):</h4>
+                    <ul id="recommendationList">
+                        <li style="color:var(--text-muted);">Please provide biometric clearance to run simulation blocks.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Panel 3: Radar Chart Profile -->
+            <section class="glass-panel chart-section fade-in" style="animation-delay: 0.3s; background: rgba(15,23,42,0.95);">
+                <h3><span class="icon">🕸️</span> Dimension Topology</h3>
+                <div class="chart-container" style="position: relative; height: 320px; width: 100%; margin-top: 1rem;">
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div class="chart-legend-box mt-3">
+                    <div class="leg-item"><span class="box crnt"></span> Target Print</div>
+                    <div class="leg-item"><span class="box thriv"></span> AICTE Safe Zone</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
